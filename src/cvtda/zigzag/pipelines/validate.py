@@ -54,7 +54,7 @@ def validate_pretrained(
     train_emb_ds = torch.utils.data.TensorDataset(train_embeddings, train_y)
     test_emb_ds = torch.utils.data.TensorDataset(test_embeddings, test_y)
 
-    head = torch.nn.Sequential(torch.nn.LazyLinear(len(torch.unique(train_y))), torch.nn.Softmax(dim=1))
+    head = torch.nn.LazyLinear(len(torch.unique(train_y)))
     dumper.execute(
         cvtda.zigzag.nn.train,
         "train_head_history",

@@ -16,6 +16,7 @@ from .metrics import persistence_image
 from .metrics import weighed_inter_layer_persistence
 from .persistence import compute_zigzag_barcodes
 from .plotting import plot_births_relative_frequency
+from .plotting import plot_deaths_relative_frequency
 from .plotting import plot_persistence_image
 from .plotting import plot_weighted_inter_layer_persistence
 
@@ -37,6 +38,7 @@ __all__ = [
     "make_knn_graphs_vector",
     "persistence_image",
     "plot_births_relative_frequency",
+    "plot_deaths_relative_frequency",
     "plot_persistence_image",
     "plot_weighted_inter_layer_persistence",
     "weighed_inter_layer_persistence",

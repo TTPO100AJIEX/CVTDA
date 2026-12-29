@@ -83,8 +83,8 @@ def _relative_frequency(diagram: typing.List[numpy.ndarray], num_layers: int, al
 
 
 def births_relative_frequency(diagram: numpy.ndarray, num_layers: int, alpha: float) -> numpy.ndarray:
-    return _relative_frequency(diagram, num_layers, alpha, axis=1)
+    return _relative_frequency(diagram, num_layers, alpha, axis=0)
 
 
 def deaths_relative_frequency(diagram: numpy.ndarray, num_layers: int, alpha: float) -> numpy.ndarray:
-    return _relative_frequency(diagram, num_layers, alpha, axis=0)
+    return _relative_frequency(diagram, num_layers, alpha, axis=1)
