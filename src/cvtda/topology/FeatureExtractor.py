@@ -121,7 +121,7 @@ class FeatureExtractor(cvtda.utils.FeatureExtractorBase):
             case "greyscale":
                 result = self.greyscale_.explain(subfeature_name, image)
             case "inverted":
-                result = self.inverted_.explain(subfeature_name, image)
+                result = self.inverted_.explain(subfeature_name, self.inverter_.transform(image[None, ...])[0])
             case "point_clouds":
                 result = self.point_clouds_.explain(subfeature_name, image)
             case "geometry":

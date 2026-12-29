@@ -50,7 +50,7 @@ class BaseLearner(abc.ABC):
             return (i, j, self.calculate_distance_(i, j, dataset))
 
         # Calculate distances for all pairs of objects in parallel
-        idxs = list(itertools.product(range(len(dataset)), range(len(dataset))))
+        idxs = list(itertools.combinations(range(len(dataset)), 2))
         pbar = cvtda.logging.logger().pbar(idxs, desc="Calculating pairwise distances")
         distances_flat = cvtda.utils.parallel(calculate_distance_, pbar, n_jobs=self.n_jobs_)
 

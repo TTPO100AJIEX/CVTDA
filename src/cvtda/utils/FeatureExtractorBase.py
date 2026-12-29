@@ -38,7 +38,7 @@ class FeatureExplanation:
             ax.plot(limits, limits, linestyle="dashed", color="black")
             ax.set_xlim(*limits)
             ax.set_ylim(*limits)
-            ax.legend(loc="lower right")
+            ax.legend(loc="upper center", bbox_to_anchor=(0.5, 0), ncol=2)
             ax.set_aspect('equal')
 
     @dataclasses.dataclass
@@ -78,7 +78,7 @@ class FeatureExplanation:
                 ax.imshow(self.mask, cmap="gray", alpha=0.75)
             _, labels = ax.get_legend_handles_labels()
             if labels:
-                ax.legend()
+                ax.legend(loc="upper center", bbox_to_anchor=(0.5, 0), ncol=2)
             ax.axis("off")
 
     def readeable_feature_name(self):

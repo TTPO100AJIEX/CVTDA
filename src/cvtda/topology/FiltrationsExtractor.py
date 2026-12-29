@@ -325,7 +325,7 @@ class FiltrationsExtractor(cvtda.utils.FeatureExtractorBase):
                         gtda.images.HeightFiltration, {"direction": numpy.array(direction)}, binarizer_threshold
                     ),
                     f"{int(binarizer_threshold * 10)}/HeightFiltration_{direction[0]}_{direction[1]}",
-                    f"Height, d=({direction[0]}, {direction[1]}), t=0.{int(binarizer_threshold * 10)}",
+                    f"Height, d=({direction[0]}, {direction[1]}), t=0.{int(binarizer_threshold * 100)}",
                 )
             )
 
@@ -338,7 +338,7 @@ class FiltrationsExtractor(cvtda.utils.FeatureExtractorBase):
                         gtda.images.RadialFiltration, {"center": numpy.array(center)}, binarizer_threshold
                     ),
                     f"{int(binarizer_threshold * 10)}/RadialFiltration_{center[0]}_{center[1]}",
-                    f"Radial, c=({center[0]}, {center[1]}), t=0.{int(binarizer_threshold * 10)}",
+                    f"Radial, c=({center[0]}, {center[1]}), t=0.{int(binarizer_threshold * 100)}",
                 )
             )
 
@@ -349,7 +349,7 @@ class FiltrationsExtractor(cvtda.utils.FeatureExtractorBase):
             (
                 self.make_filtration_(gtda.images.DilationFiltration, {}, binarizer_threshold),
                 f"{int(binarizer_threshold * 10)}/DilationFiltration",
-                f"Dilation, t=0.{int(binarizer_threshold * 10)}",
+                f"Dilation, t=0.{int(binarizer_threshold * 100)}",
             )
         )
 
@@ -360,7 +360,7 @@ class FiltrationsExtractor(cvtda.utils.FeatureExtractorBase):
             (
                 self.make_filtration_(gtda.images.ErosionFiltration, {}, binarizer_threshold),
                 f"{int(binarizer_threshold * 10)}/ErosionFiltration",
-                f"Erosion, t=0.{int(binarizer_threshold * 10)}",
+                f"Erosion, t=0.{int(binarizer_threshold * 100)}",
             )
         )
 
@@ -371,7 +371,7 @@ class FiltrationsExtractor(cvtda.utils.FeatureExtractorBase):
             (
                 self.make_filtration_(gtda.images.SignedDistanceFiltration, {}, binarizer_threshold),
                 f"{int(binarizer_threshold * 10)}/SignedDistanceFiltration",
-                f"SignedDistance, t=0.{int(binarizer_threshold * 10)}",
+                f"SignedDistance, t=0.{int(binarizer_threshold * 100)}",
             )
         )
 
@@ -381,6 +381,6 @@ class FiltrationsExtractor(cvtda.utils.FeatureExtractorBase):
                 (
                     self.make_filtration_(gtda.images.DensityFiltration, {"radius": radius}, binarizer_threshold),
                     f"{int(binarizer_threshold * 10)}/DensityFiltration_{radius}",
-                    f"Density, r={radius}, t=0.{int(binarizer_threshold * 10)}",
+                    f"Density, r={radius}, t=0.{int(binarizer_threshold * 100)}",
                 )
             )
