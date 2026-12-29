@@ -69,20 +69,21 @@ def plot(plan: typing.List[typing.Tuple[str, str, int]], ax: matplotlib.axes.Axe
             bar.append(betti)
 
     width, offset = 1 / (len(bars) + 1), len(bars) // 2 - 0.5
+    ids = numpy.array([int(os.path.basename(src)) for src, _, _ in plan])
     for dim, bar in enumerate(bars):
-        x = numpy.arange(len(bar)) + width * (dim - offset)
+        x = ids + width * (dim - offset)
         match dim:
             case 0:
-                label = "Связные компоненты (разм. 0)"
+                label = "Connected components (dim. 0)"
             case 1:
-                label = "Промежутки (разм. 1)"
+                label = "Holes (dim. 1)"
             case __:
-                label = f"Пустоты (разм. {dim})"
+                label = f"Voids (dim. {dim})"
         ax.bar(x, bar, label=label, width=width)
     ax.yaxis.set_major_locator(MaxNLocator(integer=True))
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-    ax.set_xlabel("Номер слоя")
-    ax.set_ylabel("Число устойчивых признаков")
+    ax.set_xlabel("Layer number")
+    ax.set_ylabel("Number of persistent features")
 
 
 def make_report(plan: typing.List[typing.Tuple[str, str, int]]) -> dict:
@@ -92,5 +93,5 @@ def make_report(plan: typing.List[typing.Tuple[str, str, int]]) -> dict:
     for i, (variance, z2_bettis, z3_bettis) in enumerate(process_bulk(plan)):
         z2_bettis = f"({', '.join(map(str, z2_bettis))})"
         z3_bettis = f"({', '.join(map(str, z3_bettis))})"
-        item[f"layer_{i + 1}"] = variance + "\n" + z2_bettis + "\n" + z3_bettis
+        item[f"layer_{os.path.basename(plan[i][0])}"] = variance + "\n" + z2_bettis + "\n" + z3_bettis
     return item
