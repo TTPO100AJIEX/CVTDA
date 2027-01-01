@@ -38,7 +38,7 @@ def train(
         for X, y in test_dl:
             test_targets.extend(y.tolist())
             with torch.no_grad():
-                test_preds.extend(model(X.to(device)).cpu().tolist())
+                test_preds.extend(torch.softmax(model(X.to(device)), dim=1).cpu().tolist())
         metrics = estimate_quality(numpy.array(test_preds), numpy.array(test_targets))
         cvtda.logging.logger().set_pbar_postfix(pbar, metrics)
         history.append(metrics)

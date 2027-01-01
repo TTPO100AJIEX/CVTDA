@@ -15,8 +15,8 @@ from .DiagramVectorizer import DiagramVectorizer
 
 
 def get_explanation_mask(point_cloud: numpy.ndarray, explanation, dimension: int) -> numpy.ndarray:
-    point_cloud = point_cloud.astype(int)
-    mask = numpy.zeros((point_cloud[:, 0].max() + 1, point_cloud[:, 1].max() + 1))
+    pixels = point_cloud[:, :2].astype(int)
+    mask = numpy.zeros(pixels.max(axis=0) + 1)
     if dimension == 0:
         points = [point_cloud[point] for point in explanation]
         death = numpy.linalg.norm(points[1] - points[2])
@@ -24,13 +24,13 @@ def get_explanation_mask(point_cloud: numpy.ndarray, explanation, dimension: int
         queue = set([tuple(points[0])])
         while len(queue) != 0:
             point = queue.pop()
-            mask[point[0], point[1]] = 1.0
+            mask[int(point[0]), int(point[1])] = 1.0
             for other in point_cloud[numpy.linalg.norm(point_cloud - point, axis=1) < death]:
-                if mask[other[0], other[1]] == 1.0:
+                if mask[int(other[0]), int(other[1])] == 1.0:
                     continue
                 queue.add(tuple(other))
     else:
-        points = point_cloud[explanation[:, :2].flatten()][:, :2]
+        points = pixels[explanation[:, :-1].ravel()]
         mask[points[:, 0], points[:, 1]] = 1.0
     return mask
 
@@ -41,7 +41,7 @@ def get_explanation_points(
     generator = [point_cloud[point_idx] for point_idx in generator]
     return [
         cvtda.utils.FeatureExplanation.Visualization.Point(
-            point[0], point[1], label=("Birth" if i < len(generator) - 2 else "Death")
+            point[1], point[0], label=("Birth" if i < len(generator) - 2 else "Death")
         )
         for i, point in enumerate(generator)
     ]
@@ -113,7 +113,7 @@ class PointCloudsExtractor(TopologicalExtractor):
         ripser_vr = ripser.ripser(point_cloud, maxdim=2, do_cocycles=True)
 
         generators = list(raw_vr["gens"][0]) + list(raw_vr["gens"][1][0]) + list(raw_vr["gens"][1][1])
-        explanations = list(raw_vr["gens"][0]) + ripser_vr["cocycles"][1]
+        explanations = list(raw_vr["gens"][0]) + list(ripser_vr["cocycles"][1]) + list(ripser_vr["cocycles"][2])
         assert len(diagram) == len(generators), f"Diagram size: {len(diagram)}, generators size: {len(generators)}"
         assert len(diagram) == len(explanations), f"Diagram size: {len(diagram)}, explanation size: {len(explanations)}"
 

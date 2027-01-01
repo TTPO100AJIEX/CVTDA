@@ -37,10 +37,23 @@ def analyze_knn_graphs(knn_graphs: typing.List[csr_matrix], params: Params, dump
     fig.savefig(f"{dumper.directory_}/births_relative_frequency.svg")
     plt.close(fig)
 
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.5))
+    fig, axes = plt.subplots(2, 2, figsize=(13, 7))
+    for diagram, ax in zip(diagrams, axes.flat):
+        cvtda.zigzag.topology.plot_deaths_relative_frequency(diagram, params.num_layers, ax=ax)
+    fig.savefig(f"{dumper.directory_}/deaths_relative_frequency.png")
+    fig.savefig(f"{dumper.directory_}/deaths_relative_frequency.svg")
+    plt.close(fig)
+
+    fig, axes = plt.subplots(1, 4, figsize=(16, 3.5))
+    axes[3].sharey(axes[2])
     cvtda.zigzag.topology.plot_persistence_image(diagrams[1], params.num_layers, ax=axes[0])
     cvtda.zigzag.topology.plot_weighted_inter_layer_persistence(diagrams[1], params.num_layers, ax=axes[1])
     cvtda.zigzag.topology.plot_births_relative_frequency(diagrams[1], params.num_layers, ax=axes[2])
+    cvtda.zigzag.topology.plot_deaths_relative_frequency(diagrams[1], params.num_layers, ax=axes[3])
+    for ax in axes[1:]:
+        ax.get_legend().remove()
+    fig.legend(*axes[2].get_legend_handles_labels(), loc="lower center", ncol=6, frameon=False)
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     fig.savefig(f"{dumper.directory_}/dimension_1.png")
     fig.savefig(f"{dumper.directory_}/dimension_1.svg")
     plt.close(fig)

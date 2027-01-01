@@ -647,6 +647,9 @@ class DiagramVectorizer(cvtda.utils.FeatureExtractorBase):
         assert self.fitted_ is True, "fit() must be called before explain()"
         extractor_name, subfeature_name = self.unnest_feature_name(feature_name)
         extractor_idx = DiagramVectorizer.EXTRACTOR_NAMES.index(extractor_name)
+
+        diagram = diagram.copy()
+        diagram[diagram[:, 1] - diagram[:, 0] <= self.filtering_epsilon_, :2] = 0.0
         result = self.extractors_[extractor_idx].explain(subfeature_name, diagram)
         result.feature_name = self.nest_feature_name(extractor_name, result.feature_name)
         return result
